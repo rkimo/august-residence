@@ -29,7 +29,8 @@
  function show(i){
   index=(i+selected.length)%selected.length
   const file=selected[index],title=items.find(x=>x[0]===file)[1]
-  photo.href=image.src=path(file)
+  photo.href=path(file)
+  image.src=photo.href+'.webp'
   image.alt=get('.scene-name').textContent=title
   count.textContent=(index+1)+' / '+selected.length
   toggle.textContent=playing?'Pause':'Play'
@@ -51,7 +52,7 @@
   for(const [file,label] of items){
    const tile=document.createElement('label'),thumb=new Image(),box=document.createElement('input')
    box.type='checkbox';box.value=file
-   thumb.alt='';thumb.loading='lazy';thumb.src=path(file)
+   thumb.alt='';thumb.loading='lazy';thumb.src=path(file)+'.webp'
    tile.append(thumb,box,document.createTextNode(label));get('.grid').append(tile)
    box.onchange=()=>{
     const current=selected[index]
@@ -77,7 +78,12 @@
  document.addEventListener('visibilitychange',schedule)
  new MutationObserver(schedule).observe(document.querySelector('dialog'),{attributes:true,attributeFilter:['open']})
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()}).observe(photo)
- image.onload=()=>{if(!reduced&&image.animate)image.animate([{opacity:.68},{opacity:1}],{duration:420})}
+ function preload(){
+  if(selected.length>1&&visible&&picks.hidden){
+   for(const step of [1,-1])window.tourPhotos.warm(path(selected[(index+step+selected.length)%selected.length])+'.webp')
+  }
+ }
+ image.onload=()=>{preload();if(!reduced&&image.animate)image.animate([{opacity:.68},{opacity:1}],{duration:420})}
  let editingNow=false
  function editing(){
   const open=location.hash==='#edit-gallery'
@@ -92,4 +98,5 @@
  window.addEventListener('hashchange',editing)
  editing()
  show(0)
+ if(image.complete)preload()
 })()

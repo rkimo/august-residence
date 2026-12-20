@@ -55,13 +55,33 @@
   const lights=[...el.querySelectorAll('[data-light]')]
   const sel=new URL('Layout studies/Selections/',root).href, night=sel+'Night/'
   function swap(url,mode){
-    if(!url||!/\.png$/i.test(url))return url
+    if(!url||!/\.png(?:\.webp)?$/i.test(url))return url
     const u=new URL(url,location.href).href
     if(!u.startsWith(sel))return url
     // Reference photos live alongside the renders and have no night versions.
     const file=u.slice(u.startsWith(night)?night.length:sel.length)
-    const render=/^(?:(?:Dining|Living|Kitchen)\/[^/]+|Bistro|Entry|Desk|Detail|Espresso|Lamp|Nook|Office|Setup)\.png$/.test(file)
+    const render=/^(?:(?:Dining|Living|Kitchen)\/[^/]+|Bistro|Entry|Desk|Detail|Espresso|Lamp|Nook|Office|Setup)\.png(?:\.webp)?$/.test(file)
     return (render&&mode==='night'?night:sel)+file}
+  // Only warm the visible hero and immediately reachable choices.
+  const warmed=new Set()
+  function warm(src){
+    if(!src||navigator.connection?.saveData||document.hidden)return
+    const url=new URL(src,location.href).href
+    if(warmed.has(url))return
+    warmed.add(url)
+    const img=new Image()
+    img.fetchPriority='low';img.decoding='async';img.src=url
+  }
+  function web(url){
+    return swap(/\.(png|jpe?g)$/i.test(url)?url+'.webp':url,document.documentElement.dataset.light)
+  }
+  window.tourPhotos={web,warm}
+  document.addEventListener('load',event=>{
+    const img=event.target
+    if(!img.matches?.('.stage img, #featured .photo img'))return
+    const other=document.documentElement.dataset.light==='night'?'day':'night'
+    if(img.src.endsWith('.png.webp'))warm(swap(img.src,other))
+  },true)
   function fix(node){
     const mode=document.documentElement.dataset.light
     for(const [tag,attr] of [['img','src'],['a','href']]){

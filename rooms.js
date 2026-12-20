@@ -1,11 +1,17 @@
 (()=>{
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const {web,warm}=window.tourPhotos
+function setPhoto(a,file){
+ const src=web(file)
+ a.href=src.replace(/\.webp$/,'')
+ if(a.firstElementChild.src!==new URL(src,location.href).href)a.firstElementChild.src=src
+}
 const full=$('dialog'), image=full.querySelector('img')
 document.addEventListener('click',e=>{
  const a=e.target.closest('a.photo')
  if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return
  e.preventDefault()
- image.src=a.href;image.alt=a.querySelector('img').alt
+ image.src=a.querySelector('img').src;image.alt=a.querySelector('img').alt
  full.showModal()
 })
 full.onclick=e=>{if(e.target===full||e.target.closest('button'))full.close()}
@@ -80,9 +86,8 @@ function entryView(){
  const desk=state.entry===1
  const photo=stage.querySelector('a.photo')
  const caption=desk?'The desk nook on the right':'From the front door'
- const night=document.documentElement.dataset.light==='night'
  stage.classList.toggle('desk-view',desk)
- photo.href=photo.firstElementChild.src=(night?'Night/':'')+(desk?'Desk.png':'Entry.png')
+ setPhoto(photo,desk?'Desk.png':'Entry.png')
  photo.firstElementChild.alt=caption
  $('.tour .row span').textContent=caption
  pins.forEach(pin=>pin.hidden=!desk)
@@ -92,7 +97,7 @@ const wallImages=all('[data-shelves]').map(a=>[a,a.getAttribute('href'),a.firstE
 function dining(){
  const painting=state.wall===0
  wallImages.forEach(([a,src,alt])=>{
-  a.href=a.firstElementChild.src=painting?src:a.dataset.shelves
+  setPhoto(a,painting?src:a.dataset.shelves)
   a.firstElementChild.alt=alt+(painting?' · Painting':' · Bar shelves')
  })
  all('[data-variant]').forEach(el=>el.hidden=Number(el.dataset.variant)!==state.wall)
@@ -109,7 +114,7 @@ function swap(){
  if($('[data-pick="entry"]'))return entryView()
  all('[data-camera]').forEach(a=>{
   let path='Living/'+a.dataset.camera+' - '+(state.art||state.lamp?art+' - '+light:'Tolomeo lamp')+'.png'
-  a.href=path;a.firstElementChild.src=path;a.firstElementChild.alt=a.dataset.camera+' · '+art+' · '+light
+  setPhoto(a,path);a.firstElementChild.alt=a.dataset.camera+' · '+art+' · '+light
  })
  const lamp=$('[data-link="#lighting"]'),print=$('[data-link="#art"]')
  if(!lamp)return
@@ -117,10 +122,10 @@ function swap(){
  lamp.dataset.note=state.lamp?'A 150 cm black arm swings over the sofa.':'A slim chrome lamp lights the end seat.'
  print.dataset.note=state.art?'Blue greyhounds in a black frame.':'The bull in a white frame.'
  const pic=$('#print')
- pic.href=pic.firstElementChild.src='../../refs/furniture items/art/'+(state.art?'drool blue greyhounds.jpg':'drool bull.jpg')
+ setPhoto(pic,'../../refs/furniture items/art/'+(state.art?'drool blue greyhounds.jpg':'drool bull.jpg'))
  pic.firstElementChild.alt=art
  const lampref=$('#lampref')
- lampref.href=lampref.firstElementChild.src=state.lamp?'Living/Sofa - '+art+' - 265 Small.png':'../../refs/furniture items/living room/chrome floor lamp crop.jpg'
+ setPhoto(lampref,state.lamp?'Living/Sofa - '+art+' - 265 Small.png':'../../refs/furniture items/living room/chrome floor lamp crop.jpg')
  lampref.firstElementChild.alt=state.lamp?'Wall lamp':'Chrome floor lamp'
  lampref.firstElementChild.style.objectPosition=state.lamp?'left top':'center'
  $('#framing').textContent=state.art?'Blue greyhounds · black frame':'Bull · white frame'
@@ -130,6 +135,14 @@ function swap(){
  place()
 }
 all('[data-pick]').forEach(g=>g.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{state[g.dataset.pick]=i;swap()}))
+stage.querySelector('img').addEventListener('load',()=>{
+ if(wallImages.length)warm(web(state.wall?wallImages[0][1]:wallImages[0][0].dataset.shelves))
+ if($('[data-pick="entry"]'))warm(web(state.entry?'Entry.png':'Desk.png'))
+ if($('[data-camera]')){
+  for(const variant of ['Tolomeo lamp','Greyhounds - Tolomeo','Bull - 265 Small','Greyhounds - 265 Small'])
+   warm(web('Living/From the kitchen - '+variant+'.png'))
+ }
+})
 if($('[data-camera]'))swap()
 if(location.hash==='#coffee-bar')location.hash='coffee'
 })()

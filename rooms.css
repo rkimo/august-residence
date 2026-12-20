@@ -162,5 +162,5 @@ svg{max-width:100%}
  #featured .transport{margin-right:auto;gap:6px}
  #featured .grid{grid-template-columns:repeat(2,1fr)}
 }
-.stage.desk-view img,#featured img[src$="/Desk.png"],.home img[src$="/Desk.png"]{object-position:center top}
+.stage.desk-view img,#featured img[src$="/Desk.png.webp"],.home img[src$="/Desk.png.webp"]{object-position:center top}
 .stage.desk-view img:hover{transform-origin:top center}

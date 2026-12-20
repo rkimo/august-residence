@@ -139,3 +139,6 @@ for i,(key,title,copy,images) in enumerate(priorities):
  notes+=f'<li id="{key}"><strong>{number}</strong><div><h2>{title}</h2>{paragraph}</div><div class="examples">{photos}</div></li>'
 notes+='</ol></div>'
 (root/'Notes.html').write_text(page('Rikki’s design notes',notes,''))
+
+from web_images import optimize
+optimize()
