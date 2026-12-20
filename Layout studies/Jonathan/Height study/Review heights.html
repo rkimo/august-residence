@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ceiling study</title>
+<style>body{max-width:1210px;margin:auto;padding:3%;background:#f6f4ee;color:#203a31;font:16px/1.5 system-ui}h1,h2{font:normal 38px Georgia}h2{font-size:26px;margin-top:36px}p{max-width:79ch}a{color:inherit}header{display:flex;justify-content:space-between}main,section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}img{display:block;width:100%;margin:10px 0}button{cursor:pointer;padding:9px 14px;font:inherit;border:1px solid #9eaa9e;border-radius:24px;background:transparent;color:inherit;margin:3px}button[aria-pressed=true]{background:#203a31;color:white}section img{height:360px;object-fit:contain;background:#eeeae1}@media(max-width:700px){main,section{grid-template-columns:1fr}section img{height:auto}}</style>
+<header><a href="../Compare Jonathan.html">← Layout L</a><a href="Layout L - 9ft.blend">9′ Blender study ↗</a></header>
+<h1>Ceiling heights</h1>
+<p>Compare the strip above the door casing. The proposed 9′ version uses 7′ doors and a 7′4″ kitchen and hall ceiling. That leaves about 1⅜″ above the casing. The photos support the small gap more clearly than any exact height.</p>
+<nav><button>9′ main · 7′4″ hall</button><button>8′6″ main · 7′ hall</button><button>Original · 7′6″ hall</button></nav>
+<main><div><a id="full"><img id="render" alt="Kitchen hall"></a><span id="caption"></span></div><div><a href="IMG-C11963983_13.webp"><img src="IMG-C11963983_13.webp" alt="Comparable kitchen"></a>Comparable unit · <a href="comparable-C4973526-25.jpg">See 1520W too ↗</a></div></main>
+<h2>Bedroom and closet passage · 9′ study</h2>
+<section><a href="Bedroom - 9ft.png"><img src="Bedroom - 9ft.png">Bedroom looking toward the bathroom</a><a href="../../../refs/other units - same footprint/07-bedroom__IMG-C11963983_17 copy 2.jpg"><img src="../../../refs/other units - same footprint/07-bedroom__IMG-C11963983_17 copy 2.jpg">Bedroom reference · comparable unit</a>
+<a href="Passage - 9ft.png"><img src="Passage - 9ft.png">Closet passage</a><a href="../../../refs/his unit/08-closet-hall__IMG-C7322280_13.webp"><img src="../../../refs/his unit/08-closet-hall__IMG-C7322280_13.webp">August’s closet passage</a></section>
+<h2>Kitchen and living room · 9′ study</h2><main><a href="Kitchen - 9ft.png"><img src="Kitchen - 9ft.png"></a><a href="Living - 9ft.png"><img src="Living - 9ft.png"></a></main>
+<script>
+const buttons=[...document.querySelectorAll('button')]
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach((c,j)=>c.setAttribute('aria-pressed',i===j))
+ document.getElementById('render').src=document.getElementById('full').href=['Hall - 9ft.png','Hall 84.png','Hall 90.png'][i]
+ document.getElementById('caption').textContent=['84″ door · 1⅜″ above trim','80″ door · 1⅜″ above trim','80″ door · 7⅜″ above trim'][i]
+})
+buttons[0].click()
+</script>
+<script src="../../../nav.js"></script>

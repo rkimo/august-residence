@@ -1,0 +1,32 @@
+## Corner Module (707-247-1057)
+- Type: Modular sofa
+- Measurements: 93 x 64 x 93 cm (36.6 x 25.2 x 36.6")
+- Arm Height: 64 cm (25.2")
+- Seat height: 39 cm (15.3")
+- Package dimensions: 94 x 66 x 94 cm (37 x 25.9 x 37")
+- Package weight: 31 kg (68.34lbs)
+- Includes: 1 corner seat module
+
+- Colour: Sand
+- Type: Modular sofa
+- Upholstery material: 100% polyester
+- Filling material (back cushions): Polyurethane foam
+- Filling material (seat cushions): Polyurethane foam
+- Frame material: Plywood
+- Leg material: Plastic
+- Measurements: 93 x 64 x 93 cm (36.6 x 25.2 x 36.6")
+- Arm Height: 64 cm (25.2")
+- Seat height: 39 cm (15.3")
+- Max. weight capacity: 110 kg (242.5 lbs) per seat
+- Seat construction: Pure foam
+- Chaise orientation: Modular
+- Seat cushions: Fixed
+- Back cushions: Fixed
+- Leg color: Black
+- Assembly required: No
+- Assembly instructions: Download Instructions Here
+- Care instructions: Clean using damp cloth or vacuum with soft brush
+- Warranty: 1 year
+- Package dimensions: 94 x 66 x 94 cm (37 x 25.9 x 37")
+- Package weight: 31 kg (68.34lbs)
+- Includes: 1 corner seat module

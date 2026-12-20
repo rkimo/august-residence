@@ -1,0 +1,29 @@
+## Corner Chaise Right (707-257-1055)
+- Type: Modular sofa
+- Measurements: 92 x 64 x 155 cm (36.2 x 25.2 x 61")
+- Seat height: 40 cm (15.7")
+- Package dimensions: 154.5 x 66 x 93.5 cm (60.8 x 26 x 36.8")
+- Package weight: 37 kg (81.6 lbs)
+- Includes: 1 corner chaise
+
+- Colour: Beige
+- Type: Modular sofa
+- Upholstery material: 100% polyester
+- Filling material (back cushions): Polyurethane foam
+- Filling material (seat cushions): Polyurethane foam
+- Frame material: Plywood
+- Leg material: Polypropylene
+- Measurements: 92 x 64 x 155 cm (36.2 x 25.2 x 61")
+- Seat height: 40 cm (15.7")
+- Max. weight capacity: 110 kg (242.5 lbs) per seat
+- Chaise orientation: Modular
+- Includes storage: No
+- Seat cushions: Fixed
+- Leg color: Black
+- Assembly required: Yes
+- Assembly instructions: Download Instructions Here
+- Care instructions: Wipe down with a damp cloth, do not use cleaning products
+- Warranty: 1 year
+- Package dimensions: 154.5 x 66 x 93.5 cm (60.8 x 26 x 36.8")
+- Package weight: 37 kg (81.6 lbs)
+- Includes: 1 corner chaise

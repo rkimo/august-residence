@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living and dining</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1460px;color:#263e39;background:#faf9f5;font:16px/1.5 -apple-system,Arial,sans-serif}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,footer{font-size:14px;border-bottom:1px solid #cccfc5;padding-bottom:12px}a{color:inherit;text-underline-offset:4px}h1,h2{font:normal clamp(32px,4vw,58px)/1.1 Georgia;margin:22px 0;letter-spacing:-.035em}h2{font-size:34px;margin:8px 0 15px}small,header b{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#945032}
+nav{justify-content:start;margin-bottom:22px}button{font:inherit;cursor:pointer;border:1px solid #a7afa8;border-radius:30px;background:transparent;color:inherit;padding:8px 18px}button[aria-pressed=true]{background:#263e39;color:white}main{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);gap:3vw}img{width:100%;display:block}aside{padding-top:10px}p{margin:12px 0}section{font-size:14px;color:#52655e}footer{margin-top:22px;border-top:1px solid #cccfc5;border-bottom:0;padding-top:16px}label{cursor:pointer}input{accent-color:#263e39}strong{font-weight:600}.key{display:flex;flex-wrap:wrap;gap:5px 20px;padding:12px 0}.key span:before{content:'';display:inline-block;border-top:2px dashed currentColor;width:20px;margin:0 6px 4px 0}
+@media(max-width:820px){main{display:block}nav{gap:6px}button{font-size:14px;padding:8px 10px}aside{padding-top:18px}}
+</style>
+<header><b>August’s apartment</b><a href="../Start here.html">Unfurnished tour ↗</a></header>
+<h1>Living &amp; dining</h1>
+<nav><button>A · Everyday</button><button>B · Three seats</button><button>C · Projector first</button></nav>
+<main><section><a id="full"><img id="plan" alt=""></a>
+<div class="key"><span style="color:#487762">Walking route</span><span style="color:#406e81">Projection surface</span><b style="color:#a3442c">Red dimensions show gaps</b></div>
+<div>Each view uses the same scale. Measurements in centimetres. Chairs are 44 cm wide and shown tucked in. Select the plan for a larger view.</div></section>
+<aside aria-live="polite"><article>
+<small>My pick &nbsp; / &nbsp; Two people</small><h2>Keep the centre open</h2>
+<label><input type="checkbox" checked id="extras"> Show ottoman and coffee shelf</label>
+<p><strong>Two SKEJBY corners · 186 × 93 cm.</strong> Put one at each end against the bedroom wall. The low, matching arms give the sofa a clean outline. There’s about 127 cm between the sofa end and the kitchen return.</p>
+<p><strong>Ø 70 cm pedestal table.</strong> </p>
+<p><strong>Optional 71 cm square ottoman.</strong> Put it at the window end to make a chaise. Move it for guests. Keep the right half of the slider accessible.</p>
+<p>Use a retractable screen in front of the nook. Raise it for balcony access. If he projects onto a bare wall, see C.</p>
+</article><article hidden>
+<small>For hosting &nbsp; / &nbsp; Three people</small><h2>Trade aisle space for a seat</h2>
+<p><strong>One corner + two middles · 235 × 93 cm.</strong> </p>
+<p><strong>Ø 80 cm table.</strong> Seat two opposite each other along the window. Skip the coffee shelf to give the entrance-side chair room to move. With the chair pulled out, the nook is tight.</p>
+<p>Use a retractable screen as in A. A three-piece sofa with arms at both ends would be 257 cm long and take another 22 cm from this passage.</p>
+</article><article hidden>
+<small>Existing wall &nbsp; / &nbsp; Two people</small><h2>Turn toward the bedroom wall</h2>
+<p><strong>Two middle modules · 142 × 93 cm.</strong> Float the armless pair facing the blank partition. The back helps separate dining from lounging. The seat front sits about 132 cm from the wall. This is close viewing, so try the projector here first.</p>
+<p><strong>Ø 65 cm table.</strong> Two chairs face one another along the glass. Leave out the bar. The tabletop is about 98 cm from the sofa back.</p>
+<p>This keeps the balcony route behind the sofa. You give up both arms and some lounging comfort. Leave the projection area free of artwork.</p>
+</article></aside></main>
+<footer><a href="../refs/skejby-sofa/measurements.md">SKEJBY measurements ↗</a></footer>
+<script>
+const buttons=[...document.querySelectorAll('button')],articles=[...document.querySelectorAll('article')],extras=document.querySelector('#extras'),img=document.querySelector('#plan');
+function show(i){buttons.forEach((b,k)=>{b.setAttribute('aria-pressed',i===k);articles[k].hidden=i!==k});img.src='Plan '+['A'+(extras.checked?'':' simple'),'B','C'][i]+'.png';img.alt=buttons[i].textContent+' scale plan';document.querySelector('#full').href=img.src}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));extras.onchange=()=>show(0);show(0)
+</script><script src="../nav.js"></script></html>

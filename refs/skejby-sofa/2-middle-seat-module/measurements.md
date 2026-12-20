@@ -1,0 +1,29 @@
+## Middle Seat Module (707-247-1058)
+- Type: Modular sofa
+- Measurements: 71 x 64 x 93 cm (27.9 x 25.2 x 36.6")
+- Leg height: 39 cm (15.3")
+- Package dimensions: 71 x 66 x 94 cm (27.9 x 25.9 x 37")
+- Package weight: 19.3 kg (42.5 lbs)
+- Includes: 1 seat module
+
+- Colour: Sand
+- Type: Modular sofa
+- Upholstery material: 100% polyester
+- Filling material (back cushions): Polyurethane foam
+- Filling material (seat cushions): Polyurethane foam
+- Frame material: Plywood
+- Leg material: Plastic
+- Measurements: 71 x 64 x 93 cm (27.9 x 25.2 x 36.6")
+- Leg height: 39 cm (15.3")
+- Max. weight capacity: 110 kg (242.5 lbs) per seat
+- Seat construction: Pure foam
+- Seat cushions: Fixed
+- Back cushions: Fixed
+- Leg color: Black
+- Assembly required: Yes
+- Assembly instructions: Download Instructions Here
+- Care instructions: Clean using damp cloth or vacuum with soft brush
+- Number of packages: 1
+- Package dimensions: 71 x 66 x 94 cm (27.9 x 25.9 x 37")
+- Package weight: 19.3 kg (42.5 lbs)
+- Includes: 1 seat module

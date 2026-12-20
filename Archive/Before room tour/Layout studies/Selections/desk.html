@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entry desk</title>
+<style>
+*{box-sizing:border-box}body{max-width:1440px;margin:auto;padding:2vw 4vw 5vw;color:#27281f;background:#faf9f5;font:15px/1.55 system-ui}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:.8em;flex-wrap:wrap}header,footer{padding:15px 0;border-block:1px solid #cdcbbb}small,header b,figcaption{font:600 11px system-ui;letter-spacing:.14em;text-transform:uppercase}
+h1,h2{font:normal clamp(38px,4.7vw,74px)/1.05 Georgia;letter-spacing:-.045em;margin:.45em 0}h2{font-size:31px}
+nav{justify-content:start}a{color:inherit;text-underline-offset:4px}button{color:inherit;background:none;border:1px solid #ccc8ba;border-radius:40px;padding:9px 18px;font-size:14px;cursor:pointer}button[aria-pressed=true]{background:#444e35;color:white}
+main{display:grid;grid-template-columns:2.12fr 1fr;gap:2vw;margin:20px 0}figure{margin:0}img{width:100%;display:block}#render{aspect-ratio:5/4}figure a{display:block;overflow:hidden}#source{aspect-ratio:1.06/1;object-fit:cover;object-position:50% 72%}
+figcaption{margin-top:11px;color:#656754}section{display:grid;grid-template-columns:1fr 1fr;gap:4vw;border-top:1px solid #cdcbbb;padding:24px 0 34px}p{max-width:60ch;margin:.7em 0}article a{color:#414d2c;font-weight:550}
+@media(max-width:740px){main,section{grid-template-columns:1fr;gap:26px}#source{aspect-ratio:1.15}button{padding:8px 12px}body{font-size:14px}}
+</style>
+<header><b>Furniture selections</b><a href="Bistro.blend">Blender model ↗</a></header>
+<h1>A desk by the front door</h1>
+<nav><button aria-pressed="true">Workstation</button><button>Desktop</button><button>Door clearance</button><button>Wall light</button></nav>
+<main>
+<figure><a id="full" href="Desk.png"><img id="render" src="Desk.png" alt="White standing desk and a black mesh chair beside the entry window"></a><figcaption id="caption">01 &nbsp; / &nbsp; Entry nook · Blender study</figcaption></figure>
+<figure><a id="refLink" href="../../refs/furniture%20items/white%20standing%20desk.PNG"><img id="source" src="../../refs/furniture%20items/white%20standing%20desk.PNG" alt="White standing desk and mesh chair reference"></a><figcaption>Reference ↗</figcaption>
+<p id="refNote">White desk, white arm, black mesh chair.</p></figure></main>
+<section>
+<article><small>01 &nbsp; / &nbsp; Fit study</small><h2>A 48″ desktop</h2>
+<p>48″ wide × 15¾″ deep · White · Shown at 29″</p>
+
+<p>The linked desk is 31½″. Look for about 48″ × 16″.</p>
+<a href="https://www.amazon.ca/dp/B0F9L3GC9W">View the JOY worker Mini at Amazon Canada ↗</a> &nbsp; <a href="https://dipp.ca/products/B0F9L3GC9W">Listed dimensions ↗</a>
+</article>
+<article><small>02 &nbsp; / &nbsp; Equipment</small><h2>Keep the surface clear</h2>
+<p>27″ monitor on a white arm, closed MacBook, compact keyboard.</p>
+
+</article>
+<article><small>03 &nbsp; / &nbsp; Lighting</small><h2>A wall light on his left</h2>
+<p>Oak and concrete, centred on the closet wall.</p>
+<a href="https://www.amazon.ca/Japanese-Concrete-Fixture-Japandi-Bedroom/dp/B0F31TJ5JX">View the light at Amazon Canada ↗</a>
+</article>
+</section>
+<section><article><small>04 &nbsp; / &nbsp; Plan view</small><h2>Plan</h2></article>
+<svg viewBox="236 189 104 76" style="width:100%" role="img" aria-label="Entry plan with inward front door swing, desk against the window and chair facing the window">
+<g fill="#ece9e1" stroke="#44443e" stroke-width=".42">
+<path d="M239 191H243.3V246H239Z M286.92 191H327.6V203.04H286.92Z M281.28 245.64H300.72L310.68 258H328V260H310L300 248H281.28Z"/>
+<path d="M327.6 203V258" stroke="#76a4aa" stroke-width=".95"/>
+<path d="M281.2 245.64A37.5 37.5 0 0 0 243.7 208.14" fill="none" stroke-dasharray="1,1"/>
+<path d="M243.7 208.14V245.64H281.2" fill="none" stroke-width=".7"/>
+<rect x="309.5" y="203.4" width="15.75" height="48" rx=".45" fill="white"/>
+<rect x="321.77" y="216.3" width="1.3" height="24.2" fill="#504940"/>
+<rect x="310.52" y="219.1" width="4.53" height="11.1" fill="#d8d3c9"/>
+<circle cx="304.15" cy="228.4" r="11.9" fill="none" stroke-dasharray=".8,.7"/>
+<rect x="295.25" y="219.1" width="17.8" height="18.6" rx="3" fill="#41403a" opacity=".87"/>
+<path d="M294 219.4Q289 228.4 294 237.4" stroke-width="1.7" fill="none"/>
+<rect x="305.3" y="203.04" width="3.9" height="1" fill="#a0683f"/>
+<circle cx="308.15" cy="205.6" r="1.6" fill="#ffd9a8"/>
+</g>
+<g text-anchor="middle" font-size="2.65" fill="#494739"><text x="307" y="198">Coat closet</text><text transform="translate(318.4 227.4) rotate(90)">48″ × 15¾″</text><text x="303.6" y="229.3" fill="white">Chair</text><text x="296" y="207.6">Wall light</text><text x="263" y="251">Front door</text><text x="263" y="200">Hall ↑</text><text transform="translate(332 231) rotate(90)">Window</text></g></svg></section>
+<footer><span></span><a href="kitchen.html">Kitchen →</a></footer>
+<script>
+const tabs=[...document.querySelectorAll('button')],views=['Desk','Setup','Office','Lamp'],labels=['Entry nook · Blender study','Monitor arm and laptop','Door and angled return','Concrete wall light on the closet wall']
+tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach((t,j)=>t.setAttribute('aria-pressed',i===j));document.querySelector('#render').src=document.querySelector('#full').href=views[i]+'.png';document.querySelector('#caption').textContent='0'+(i+1)+' / '+labels[i];document.querySelector('#render').alt=labels[i];const lamp=i===3,r=lamp?'light.avif':'../../refs/furniture%20items/white%20standing%20desk.PNG';document.querySelector('#source').src=document.querySelector('#refLink').href=r;document.querySelector('#source').style.objectPosition=lamp?'50% 35%':'';document.querySelector('#refNote').textContent=lamp?'Oak and concrete sconce.':'White desk, white arm, black mesh chair.'})
+</script><script src="../../nav.js"></script></html>

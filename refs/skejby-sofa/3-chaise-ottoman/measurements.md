@@ -1,0 +1,29 @@
+## Chaise Ottoman (707-247-1059)
+- Type: Chaise/Ottoman
+- Measurements: 71 x 41.5 x 71 cm (27.9 x 16.3 x 27.9")
+- Seat height: 39 cm (15.3")
+- Package dimensions: 72 x 44 x 72 cm (28.3 x 17.3 x 28.3")
+- Package weight: 11.5 kg (25.3lbs)
+- Includes: 1 chaise/ottoman
+
+- Colour: Beige
+- Type: Chaise/Ottoman
+- Upholstery material: 100% polyester
+- Filling material (back cushions): Polyurethane foam
+- Filling material (seat cushions): Polyurethane foam
+- Frame material: Plywood
+- Leg material: Plastic
+- Measurements: 71 x 41.5 x 71 cm (27.9 x 16.3 x 27.9")
+- Seat height: 39 cm (15.3")
+- Max. weight capacity: 110 kg (242.5 lbs) per seat
+- Seat construction: Pure foam
+- Chaise orientation: Modular
+- Seat cushions: Fixed
+- Leg color: Black
+- Assembly required: No
+- Assembly instructions: Download Instructions Here
+- Care instructions: Clean using damp cloth or vacuum with soft brush
+- Warranty: 1 year
+- Package dimensions: 72 x 44 x 72 cm (28.3 x 17.3 x 28.3")
+- Package weight: 11.5 kg (25.3lbs)
+- Includes: 1 chaise/ottoman

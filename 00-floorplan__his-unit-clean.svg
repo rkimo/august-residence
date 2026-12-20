@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1104" height="1120" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="29.12" y="49.92" width="999.04" height="97.28" fill="none" stroke="#555" stroke-width="1.5"/>
+<rect x="933.44" y="147.2" width="94.71999999999991" height="984.3199999999999" fill="none" stroke="#555" stroke-width="1.5"/>
+<text x="464.0" y="115.2" font-size="15" letter-spacing="2">BALCONY</text>
+<text x="992.0" y="480.0" font-size="15" letter-spacing="2" transform="rotate(90 992.0 480.0)">BALCONY</text>
+<line x1="48.0" y1="149.76" x2="822.4" y2="149.76" stroke="#222" stroke-width="1.2"/>
+<line x1="48.0" y1="157.44" x2="822.4" y2="157.44" stroke="#222" stroke-width="1.2"/>
+<line x1="924.48" y1="279.04" x2="924.48" y2="848.0" stroke="#222" stroke-width="1.2"/>
+<line x1="932.1600000000001" y1="279.04" x2="932.1600000000001" y2="848.0" stroke="#222" stroke-width="1.2"/>
+<rect x="625.92" y="610.24" width="67.20000000000005" height="63.360000000000014" fill="none" stroke="#444" stroke-width="1"/>
+<text x="659.52" y="645.9200000000001" font-size="11" fill="#444" text-anchor="middle">F</text>
+<rect x="496.96" y="610.24" width="128.95999999999998" height="63.360000000000014" fill="none" stroke="#444" stroke-width="1"/>
+<text x="561.4399999999999" y="645.9200000000001" font-size="11" fill="#444" text-anchor="middle">SINK  DW</text>
+<rect x="430.08" y="530.56" width="63.04000000000002" height="82.24000000000001" fill="none" stroke="#444" stroke-width="1"/>
+<text x="461.6" y="575.6800000000001" font-size="11" fill="#444" text-anchor="middle">RANGE</text>
+<rect x="338.88" y="610.24" width="74.56" height="63.360000000000014" fill="none" stroke="#444" stroke-width="1"/>
+<text x="376.15999999999997" y="645.9200000000001" font-size="11" fill="#444" text-anchor="middle">W/D</text>
+<rect x="244.16" y="593.9200000000001" width="75.84" height="75.83999999999997" fill="none" stroke="#444" stroke-width="1"/>
+<text x="282.08" y="635.84" font-size="11" fill="#444" text-anchor="middle">WC</text>
+<rect x="227.52" y="505.28" width="38.079999999999984" height="38.08000000000004" fill="none" stroke="#444" stroke-width="1"/>
+<rect x="56.96" y="897.28" width="188.48" height="73.60000000000002" fill="none" stroke="#444" stroke-width="1"/>
+<text x="151.2" y="938.0799999999999" font-size="11" fill="#444" text-anchor="middle">TUB</text>
+<rect x="56.96" y="720.32" width="66.88" height="94.71999999999991" fill="none" stroke="#444" stroke-width="1"/>
+<text x="90.4" y="771.6800000000001" font-size="11" fill="#444" text-anchor="middle">VAN</text>
+<rect x="48.0" y="555.8399999999999" width="69.44" height="154.24000000000007" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="82.72" y="636.96" font-size="11" fill="#444" text-anchor="middle">CL</text>
+<rect x="419.2" y="179.2" width="64.0" height="206.4" fill="none" stroke="#444" stroke-width="1"/>
+<text x="451.2" y="286.4" font-size="11" fill="#444" text-anchor="middle">CLOSET</text>
+<rect x="806.4" y="560.0" width="4.8" height="57.6" fill="none" stroke="#444" stroke-width="1"/>
+<rect x="25.28" y="147.2" width="22.72" height="845.12" fill="#111"/>
+<rect x="25.28" y="970.88" width="237.76" height="21.440000000000055" fill="#111"/>
+<rect x="245.44" y="716.48" width="17.599999999999994" height="275.84000000000003" fill="#111"/>
+<rect x="217.6" y="673.6" width="479.36" height="42.879999999999995" fill="#111"/>
+<rect x="681.6" y="673.6" width="15.360000000000014" height="145.27999999999997" fill="#111"/>
+<rect x="484.48" y="147.2" width="8.0" height="244.16000000000003" fill="#111"/>
+<rect x="320.0" y="385.28" width="170.56" height="8.0" fill="#111"/>
+<rect x="217.6" y="496.32" width="8.0" height="177.28000000000003" fill="#111"/>
+<rect x="224.96" y="496.32" width="95.03999999999999" height="8.0" fill="#111"/>
+<rect x="413.44" y="502.72" width="14.079999999999984" height="170.88" fill="#111"/>
+<rect x="328.64" y="610.24" width="8.0" height="63.360000000000014" fill="#111"/>
+<rect x="117.44" y="710.08" width="12.799999999999997" height="8.0" fill="#111"/>
+<rect x="212.48" y="710.08" width="8.0" height="8.0" fill="#111"/>
+<rect x="48.0" y="549.44" width="69.44" height="8.0" fill="#111"/>
+<rect x="882.88" y="147.2" width="39.039999999999964" height="131.84" fill="#111"/>
+<rect x="822.4" y="145.6" width="62.4" height="14.4" fill="#111"/>
+<rect x="813.12" y="553.28" width="108.79999999999995" height="148.16000000000008" fill="#ddd" stroke="#111" stroke-width="3"/>
+<rect x="798.08" y="815.04" width="51.83999999999992" height="8.0" fill="#111"/>
+<rect x="876.48" y="848.0" width="45.43999999999994" height="8.0" fill="#111"/>
+<polygon points="849.92,815.04 853.76,815.04 879.04,848.0 876.48,854.4 871.36,854.4 847.36,821.44" fill="#111"/>
+<rect x="633.6" y="148.8" width="188.79999999999995" height="9.6" fill="white" stroke="#111" stroke-width="1.5"/>
+<line x1="728.0" y1="148.8" x2="728.0" y2="158.4" stroke="#111" stroke-width="1.5"/>
+<text x="728.0" y="140.8" font-size="10" text-anchor="middle">SLIDER</text>
+<rect x="193.2" y="147.2" width="4" height="12.8" fill="#111"/>
+<rect x="330.8" y="147.2" width="4" height="12.8" fill="#111"/>
+<rect x="631.6" y="147.2" width="4" height="12.8" fill="#111"/>
+<rect x="920.0" y="276.4" width="12.8" height="4" fill="#111"/>
+<rect x="920.0" y="412.4" width="12.8" height="4" fill="#111"/>
+<rect x="920.0" y="698.8" width="12.8" height="4" fill="#111"/>
+<line x1="697.6" y1="818.24" x2="697.6" y2="718.08" stroke="#111" stroke-width="2"/>
+<path d="M 697.6 718.08 A 100.15999999999997 100.15999999999997 0 0 1 797.76 818.24" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="323.2" y1="496.0" x2="219.2" y2="496.0" stroke="#111" stroke-width="2"/>
+<path d="M 219.2 496.0 A 104.0 104.0 0 0 1 323.2 392.0" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="400.0" y1="502.4" x2="400.0" y2="568.0" stroke="#111" stroke-width="2"/>
+<path d="M 400.0 568.0 A 65.60000000000002 65.60000000000002 0 0 1 334.4 502.4" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="211.2" y1="710.4" x2="211.2" y2="790.4" stroke="#111" stroke-width="2"/>
+<path d="M 211.2 790.4 A 79.99999999999999 79.99999999999999 0 0 1 131.2 710.4" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="811.2" y1="624.0" x2="744.0" y2="624.0" stroke="#111" stroke-width="2"/>
+<path d="M 744.0 624.0 A 67.20000000000005 67.20000000000005 0 0 0 811.2 691.2" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="214.4" y="294.4" font-size="16" font-weight="bold" text-anchor="middle" letter-spacing="1">BEDROOM</text>
+<text x="214.4" y="312.4" font-size="12" fill="#333" text-anchor="middle">13'8" x 7'2" + 8'9" x 12'2"</text>
+<text x="643.2" y="304.0" font-size="16" font-weight="bold" text-anchor="middle" letter-spacing="1">LIVING</text>
+<text x="828.8" y="432.0" font-size="16" font-weight="bold" text-anchor="middle" letter-spacing="1">DINING</text>
+<text x="576.0" y="544.0" font-size="16" font-weight="bold" text-anchor="middle" letter-spacing="1">KITCHEN</text>
+<text x="576.0" y="562.0" font-size="12" fill="#333" text-anchor="middle">8'6"</text>
+<text x="166.4" y="832.0" font-size="16" font-weight="bold" text-anchor="middle" letter-spacing="1">BATH</text>
+<text x="316.8" y="544.0" font-size="16" font-weight="bold" text-anchor="middle" letter-spacing="1">POWDER</text>
+<text x="316.8" y="562.0" font-size="12" fill="#333" text-anchor="middle">W/D</text>
+<text x="835.2" y="764.8" font-size="16" font-weight="bold" text-anchor="middle" letter-spacing="1">ENTRY</text>
+<text x="867.2" y="636.8" font-size="16" font-weight="bold" text-anchor="middle" letter-spacing="1">ENTRY</text>
+<text x="867.2" y="654.8" font-size="12" fill="#333" text-anchor="middle">CLOSET + mech</text>
+<text x="48.0" y="1075.2" font-size="13" fill="#333">His unit (W2H, modified). Redrawn from the listing plan; dimensions approximate.</text>
+<line x1="48.0" y1="1033.6" x2="208.0" y2="1033.6" stroke="#111" stroke-width="3"/>
+<text x="217.6" y="1037.6" font-size="12">5 ft</text>
+</svg>

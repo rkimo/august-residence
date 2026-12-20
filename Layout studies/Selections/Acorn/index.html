@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dining nook</title>
+<style>
+*{box-sizing:border-box}body{max-width:1440px;margin:auto;padding:2vw 4vw 5vw;color:#27281f;background:#faf9f5;font:15px/1.55 system-ui}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:.8em;flex-wrap:wrap}header,footer{padding:15px 0;border-block:1px solid #cdcbbb}small,header b,figcaption{font:600 11px system-ui;letter-spacing:.14em;text-transform:uppercase}
+h1,h2{font:normal clamp(38px,4.7vw,74px)/1.05 Georgia;letter-spacing:-.045em;margin:.45em 0}h2{font-size:31px}
+nav{justify-content:start}a{color:inherit;text-underline-offset:4px}button{color:inherit;background:none;border:1px solid #ccc8ba;border-radius:40px;padding:9px 18px;font-size:14px;cursor:pointer}button[aria-pressed=true]{background:#444e35;color:white}
+main{display:grid;grid-template-columns:2.12fr 1fr;gap:2vw;margin:20px 0}figure{margin:0}img{width:100%;display:block}#render{aspect-ratio:5/4}figure a{display:block;overflow:hidden}#source{aspect-ratio:1.06/1;object-fit:cover;object-position:50% 89%}
+figcaption{margin-top:11px;color:#656754}section{display:grid;grid-template-columns:1fr 1fr;gap:4vw;border-top:1px solid #cdcbbb;padding:24px 0 34px}p{max-width:60ch;margin:.7em 0}article a{color:#414d2c;font-weight:550}
+@media(max-width:740px){main,section{grid-template-columns:1fr;gap:26px}#source{aspect-ratio:1.15}button{padding:8px 12px}body{font-size:14px}}
+</style>
+<header><b>Furniture selections</b><a href="Bistro.blend">Blender model ↗</a></header>
+<h1>Breakfast by the window</h1>
+<nav><button aria-pressed="true">Table for two</button><button>Marble detail</button><button>Full nook</button></nav>
+<main>
+<figure><a id="full" href="Bistro.png"><img id="render" src="Bistro.png" alt="White marble tulip table with two Acorn chairs"></a><figcaption id="caption">01 &nbsp; / &nbsp; Dining nook · Blender study</figcaption></figure>
+<figure><a href="IMG_5671.PNG"><img id="source" src="IMG_5671.PNG" alt="Original inspiration photo of a marble table by a window"></a><figcaption>Reference ↗</figcaption>
+<p>A fine, rounded edge, soft grey veins and a white pedestal that flares into the floor. The single base lets the two chairs tuck in at an angle.</p></figure>
+</main>
+<section>
+<article><small>01 &nbsp; / &nbsp; Table · Comparable</small><h2>Carrara marble tulip</h2>
+<p>30″ diameter · 20″ base · ⅝″ marble top</p>
+<p>France &amp; Son pairs polished Italian marble with a glossy white cast aluminium base. The stone comes unsealed. The model assumes a 29″ dining height.</p>
+<a href="https://franceandson.ca/products/carrara-marble-tulip-pedestal-dining-table-round">France &amp; Son Canada · 30″ option ↗</a>
+<p>Listed at CAD $1,927.16 when checked. Toronto shipping and tariffs are calculated at checkout.</p></article>
+<article><small>02 &nbsp; / &nbsp; Chairs · Selected</small><h2>Classic Café, Acorn</h2>
+<p>Two chairs · 17.3″ W × 20″ D × 32″ H each</p>
+<p>Curved wood seats and backs in a warm Acorn finish. The chairs sit opposite each other on a slight diagonal to keep the window side open.</p>
+<a href="https://www.westelm.ca/products/classic-cafe-dining-chair-walnut-h2099/">West Elm Canada · Classic Café ↗</a>
+<p></p></article>
+</section>
+<footer>Estimated room dimensions · Chairs shown tucked in<a href="../../Three directions/Compare interiors.html">Earlier studies ↗</a></footer>
+<script>
+const tabs=[...document.querySelectorAll('button')],views=['Bistro','Detail','Nook'],labels=['Dining nook · Blender study','Marble and edge profile','Window and coffee station']
+tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach((t,j)=>t.setAttribute('aria-pressed',i===j));document.querySelector('#render').src=document.querySelector('#full').href=views[i]+'.png';document.querySelector('#caption').textContent='0'+(i+1)+' / '+labels[i];document.querySelector('#render').alt=labels[i]})
+</script><script src="../../../nav.js"></script></html>

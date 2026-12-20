@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four interiors</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 3.4vw 36px;max-width:1520px;background:#f7f5ef;color:#242924;font:16px/1.48 system-ui,sans-serif}
+header,footer,.bar,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{font-size:13px;border-bottom:1px solid #c9c9bc;padding:16px 0}
+small,header span{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:650}
+a{color:inherit;text-underline-offset:4px}
+h1,h2{font:normal clamp(38px,4.6vw,76px)/1 Georgia,serif;letter-spacing:-.045em;margin:22px 0}
+h2{font-size:clamp(29px,3.3vw,50px);margin:12px 0}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #c66c2d;outline-offset:3px}
+nav{justify-content:start;gap:6px}
+nav button,#mode{font-size:14px;border:1px solid #c8c7bb;padding:7px 14px;border-radius:25px}
+nav button[aria-pressed=true],#mode[aria-pressed=true]{background:#25392f;color:white;border-color:transparent}
+button:hover{color:#a54d2d}
+main{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(235px,1fr);align-items:center;gap:3.8vw;margin:18px 0 22px}
+img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover;background:#ddd8cf}
+#zoom img{max-height:69vh;object-fit:contain;background:#ece9e1}
+#palette{display:flex;gap:5px;margin:20px 0}
+#palette i{display:block;width:34px;height:34px;border-radius:50%;border:1px solid #0001}
+#details{font-size:14px;color:#5d625d;border-top:1px solid #c9c9bc;padding-top:15px}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6vw}
+#cards button{text-align:left;border-bottom:2px solid transparent;padding-bottom:9px}
+#cards button[aria-pressed=true]{border-bottom-color:#24392b}
+#cards span{display:block;font:normal clamp(16px,1.65vw,25px) Georgia;margin:10px 0 0}
+.compare #cards{grid-template-columns:repeat(2,minmax(0,1fr))}footer{margin-top:25px;border-top:1px solid #c9c9bc;border-bottom:none}
+[hidden]{display:none!important}
+@media(max-width:800px){main{display:flex;flex-direction:column;gap:16px;align-items:stretch}h1{margin:13px 0}nav button,#mode{font-size:13px;padding:6px 10px}aside p{margin:9px 0}#palette{margin:12px 0}.bar{margin:9px 0}#cards{gap:8px}#cards{grid-template-columns:repeat(2,1fr)}.compare #cards{grid-template-columns:1fr}header{padding:10px 0}.compare #cards span{font-size:24px}}
+</style>
+<header><span>August’s apartment</span><a href="../Jonathan/Height study/Room views/Kitchen and living.html">Original layout ↗</a><a href="../Three directions/Compare interiors.html">New · Copenhagen, Kyoto &amp; Manhattan →</a></header>
+<div class="bar"><h1>Four interiors</h1><button id="mode" aria-pressed="false">Compare side by side</button></div>
+<nav aria-label="Camera angle"></nav>
+<main><a id="zoom" target="_blank" title="Open full-size render"><img id="hero"></a>
+<aside aria-live="polite"><small id="index"></small><h2 id="name"></h2><div id="palette"></div>
+<p id="description"></p><p id="details"></p>
+<a id="model">Open Blender model ↗</a></aside></main>
+<p id="hint" hidden></p>
+<div id="cards" role="group" aria-label="Design direction"></div>
+<footer><span>Layout L · 9′ ceiling study · White kitchen · Sheer white track curtains</span><span>← → Styles &nbsp; / &nbsp; ↑ ↓ Views</span></footer>
+<script>
+const by=id=>document.getElementById(id)
+const styles=[
+['Alloy','Daylight','A single cobalt print sets the colour for the room. Polished steel reflects the windows, while an oatmeal sofa and a pale rug soften the metal.','The oval table sits on two chrome spheres. Slim metal shelves carry the espresso cups and glassware.',['ece6dc','b8babc','736d66','213b92','222326']],
+['Grove','Warm daylight','The slatted table, olive pedestal and wooden chair backs pick up the colours in the landscape above the sofa. A paper pendant keeps the window corner light.','The taller plant stays beside the chaise. One small pot sits on the console, leaving the espresso counter open.',['ebe2d2','caab7b','97613c','606641','aa4a27']],
+['After hours','Twilight','A darker sofa, a wine-coloured rug and low stone tables make the seating area feel more intimate. The windows stay cool as the lighting warms up.','The lit bookcase doubles as a whisky bar. The espresso machine keeps its own counter across the nook.',['342f30','713039','b19473','d49256','323e59']],
+['Tide','Afternoon','A muted olive sofa sits below a coastal print. A walnut tabletop floats on bent steel runners, bringing warmth to the chrome without adding a heavy base.','Slim aluminium shelving, a single plant and a small orange lamp carry the same mix into the espresso nook.',['e8decb','74724b','895439','c4c5c1','c35527']]]
+const lenses=[['Lounge','Sofa'],['Wide','Living room'],['Dining','Bistro'],['Coffee','Espresso'],['Library','Shelving'],['Kitchen','Kitchen']]
+let style=3,angle=0,compare=false
+const main=document.querySelector('main')
+const file=i=>'Style '+(i+1)+' '+lenses[angle][0]+'.png'
+const buttons=lenses.map(([key,label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{angle=i;draw()};document.querySelector('nav').append(b);return b})
+const cards=styles.map(([name],i)=>{let b=document.createElement('button');b.innerHTML='<img alt=""><span>0'+(i+1)+' &nbsp; '+name+'</span>';b.onclick=()=>{style=i;compare=false;draw()};by('cards').append(b);return b})
+function draw(){
+ const [title,light,desc,details,colors]=styles[style]
+ document.body.classList.toggle('compare',compare)
+ main.hidden=compare;by('hint').hidden=!compare;by('mode').textContent=compare?'Single view':'Compare side by side';by('mode').setAttribute('aria-pressed',compare)
+ by('name').textContent=title;by('index').textContent='0'+(style+1)+'   /   '+light
+ by('palette').innerHTML=colors.map(c=>'<i style="background:#'+c+'"></i>').join('')
+ by('description').textContent=desc;by('details').textContent=details
+ by('hero').src=by('zoom').href=file(style);by('hero').alt=title+' · '+lenses[angle][1]
+ by('model').href='Style '+(style+1)+'.blend'
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===angle))
+ cards.forEach((b,i)=>{b.firstChild.src=file(i);b.setAttribute('aria-pressed',i===style&&!compare)})
+}
+by('mode').onclick=()=>{compare=!compare;draw()}
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.altKey||e.ctrlKey)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){style=(style+(e.key==='ArrowRight'?1:3))%4;compare=false}
+ else if(e.key==='ArrowUp'||e.key==='ArrowDown')angle=(angle+(e.key==='ArrowDown'?1:5))%6
+ else return
+ e.preventDefault();draw()
+})
+draw()
+</script><script src="../../nav.js"></script></html>

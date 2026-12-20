@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kitchen</title>
+<style>
+*{box-sizing:border-box}body{max-width:1440px;margin:auto;padding:2vw 4vw 5vw;color:#27281f;background:#faf9f5;font:15px/1.55 system-ui}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:.8em;flex-wrap:wrap}header,footer{padding:15px 0;border-block:1px solid #cdcbbb}small,header b,figcaption{font:600 11px system-ui;letter-spacing:.14em;text-transform:uppercase}
+h1,h2{font:normal clamp(38px,4.7vw,74px)/1.05 Georgia;letter-spacing:-.045em;margin:.45em 0}h2{font-size:31px}
+nav{justify-content:start}a{color:inherit;text-underline-offset:4px}button{color:inherit;background:none;border:1px solid #ccc8ba;border-radius:40px;padding:9px 18px;font-size:14px;cursor:pointer}button[aria-pressed=true]{background:#444e35;color:white}
+main{display:grid;grid-template-columns:2.12fr 1fr;gap:2vw;margin:20px 0}figure{margin:0}img{width:100%;display:block}#render{aspect-ratio:5/4}figure a{display:block;overflow:hidden}#source{aspect-ratio:1.06/1;object-fit:cover;object-position:50% 72%}
+figcaption{margin-top:11px;color:#656754}section{display:grid;grid-template-columns:1fr 1fr;gap:4vw;border-top:1px solid #cdcbbb;padding:24px 0 34px}p{max-width:60ch;margin:.7em 0}article a{color:#414d2c;font-weight:550}
+@media(max-width:740px){main,section{grid-template-columns:1fr;gap:26px}#source{aspect-ratio:1.15}button{padding:8px 12px}body{font-size:14px}}
+</style>
+<style>.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;border-top:1px solid #cdcbbb;padding:24px 0}.refs img{aspect-ratio:1;object-fit:cover}</style><header><b>Furniture selections</b></header>
+<h1>An all-white kitchen</h1>
+<nav><button aria-pressed="true">Kitchen</button><button aria-pressed="false">Fridge and toe light</button><button aria-pressed="false">Cooktop</button></nav>
+<main>
+<figure><a id="full" href="Kitchen/Kitchen.png"><img id="render" src="Kitchen/Kitchen.png" alt="Kitchen · Blender study"></a><figcaption id="caption">01 &nbsp; / &nbsp; Kitchen</figcaption></figure>
+<figure><a id="refLink" href="../../refs/misc/67b362696f08fb143f832b2026dadbba.jpg"><img id="source" src="../../refs/misc/67b362696f08fb143f832b2026dadbba.jpg" alt=""></a><figcaption>Reference ↗</figcaption>
+<p id="refNote">Handleless white, stainless fridge.</p></figure></main>
+<section><article><small>01 &nbsp; / &nbsp; Cabinets</small><h2>Handleless white</h2><p>Flat white fronts, white counters, plain backsplash.</p></article><article><small>02 &nbsp; / &nbsp; Appliances</small><h2>Compact cooking</h2><p>24″ four-zone induction · 24″ oven · 24″ microwave above.</p></article><article><small>03 &nbsp; / &nbsp; Lighting</small><h2>A white track</h2><p>Slim white rail with four heads. LED strip under the toe kick.</p></article><article><small>04 &nbsp; / &nbsp; Fridge</small><h2>Stainless steel</h2><p>24″ bottom-freezer fridge, freestanding.</p></article></section>
+<div class="refs"><a href="../../refs/misc/1fd40329d5979962c636db4fa0df20ed.jpg"><img src="../../refs/misc/1fd40329d5979962c636db4fa0df20ed.jpg" alt=""></a><a href="../../refs/misc/5c04ac7ac27622e6f54b3bd2c612b411.jpg"><img src="../../refs/misc/5c04ac7ac27622e6f54b3bd2c612b411.jpg" alt=""></a><a href="../../refs/misc/67b362696f08fb143f832b2026dadbba.jpg"><img src="../../refs/misc/67b362696f08fb143f832b2026dadbba.jpg" alt=""></a><a href="../../refs/misc/8e33de73486731ea5b500cba176d0089.jpg"><img src="../../refs/misc/8e33de73486731ea5b500cba176d0089.jpg" alt=""></a></div>
+<footer><a href="desk.html">← Entry</a><a href="index.html">Dining nook →</a></footer>
+<script>
+const tabs=[...document.querySelectorAll('nav button')],v=[['Kitchen/Kitchen.png','Kitchen'],['Kitchen/Fridge%20and%20toe%20light.png','Fridge and toe light'],['Kitchen/Cooktop.png','Four-zone cooktop']]
+tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach((t,j)=>t.setAttribute('aria-pressed',i===j));const r=document.querySelector('#render');r.src=document.querySelector('#full').href=v[i][0];r.alt=v[i][1];document.querySelector('#caption').textContent='0'+(i+1)+' / '+v[i][1]})
+</script><script src="../../nav.js"></script></html>

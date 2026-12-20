@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living and dining</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6f4ee;color:#203a31;max-width:1550px;margin:auto;padding:2.7vw;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header,footer{font-size:14px;padding:12px 0;border-bottom:1px solid #c0c6bb}
+h1,h2{font:normal clamp(37px,4.3vw,69px)/1.07 Georgia;letter-spacing:-.04em;margin:25px 0}
+h2{font-size:clamp(29px,2.8vw,44px);margin:14px 0}
+small{font-size:11px;text-transform:uppercase;color:#944720;letter-spacing:2px;font-weight:bold}
+a{color:inherit;text-underline-offset:4px}
+nav{justify-content:flex-start;gap:7px;margin:10px 0}
+button{font:inherit;background:none;border:1px solid #bcc3b9;padding:7px 14px;border-radius:50px;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#203a31;color:white}
+button:hover{border-color:#994e29}
+button:focus-visible,a:focus-visible{outline:3px solid #c07747;outline-offset:2px}
+main,.nook{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(270px,1fr);gap:3.2vw;align-items:center;margin-top:14px}
+img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover;background:#e2dfd6}
+#choices{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vw;margin-top:16px}
+#choices button{padding:5px 5px 9px;text-align:left;border-radius:4px;font-size:15px}
+#choices img{margin-bottom:8px}
+#choices span{display:block;padding-left:5px}
+aside p{max-width:48ch}
+.nook,footer{margin-top:36px;border-top:1px solid #c0c6bb;padding-top:26px}
+footer{border-bottom:0}
+@media(max-width:820px){body{padding:17px}main,.nook{grid-template-columns:1fr;gap:17px}#choices{grid-template-columns:1fr 1fr}button{font-size:14px}h1{margin:20px 0 8px}.line{gap:0}aside p{max-width:none}}
+
+.views{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.views button{padding:4px 4px 8px;border-radius:5px;text-align:left}
+.views img{margin-bottom:7px}
+.views span{padding:0 5px}
+.photos{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.photos img{aspect-ratio:1/1;object-fit:cover}
+.photos a{font-size:14px}
+.photos img{margin-bottom:8px}
+section{margin-top:38px;border-top:1px solid #c0c6bb;padding:14px 0}
+aside p{line-height:1.55}
+@media(max-width:720px){.photos,.views{grid-template-columns:repeat(2,1fr)}}
+</style>
+<header><small>August’s apartment</small><a href="../Archive - sofa alternatives/Compare Jonathan.html">Archived sofa layouts ↗</a></header>
+<div class="line"><h1>Living &amp; dining</h1><a href="#references">Reference photos ↓</a></div>
+<main><div><a id="zoom" target="_blank" href="Room - Overview.png"><img id="hero" src="Room - Overview.png" alt="Overview"></a>
+<div class="views" aria-label="Room views">
+<button aria-pressed="true"><img src="Room - Overview.png" alt=""><span>Overview</span></button>
+<button aria-pressed="false"><img src="Room - Kitchen.png" alt=""><span>Kitchen</span></button>
+<button aria-pressed="false"><img src="Room - Nook.png" alt=""><span>Bistro</span></button>
+<button aria-pressed="false"><img src="Room - Bar.png" alt=""><span>Coffee bar</span></button>
+<button aria-pressed="false"><img src="Room - Track.png" alt=""><span>Curtains</span></button>
+</div></div>
+<aside><small>Layout L &nbsp; / &nbsp; Placeholder study</small>
+<h2 id="heading"></h2>
+<p id="placement"></p><p id="fit"></p>
+<p><a href="Layout L - living and dining.blend">Open Blender file ↗</a></p>
+<p><a href="../Archive - selected sofa/Compare Jonathan.html">Sofa details and earlier placement ↗</a></p>
+</aside></main>
+<section id="references"><small>Design references</small><h2>The dining corner</h2>
+<div class="photos">
+<a href="../../refs/his unit/04-dining__IMG-C7322280_6.jpg" target="_blank"><img src="../../refs/his unit/04-dining__IMG-C7322280_6.jpg" loading="lazy" alt="">Pendant position ↗</a>
+<a href="../../refs/his unit/04-dining__IMG-C7322280_12.jpg" target="_blank"><img src="../../refs/his unit/04-dining__IMG-C7322280_12.jpg" loading="lazy" alt="">Entry wall ↗</a>
+<a href="../../refs/furniture items/pendant light w thin rope 2.PNG" target="_blank"><img src="../../refs/furniture items/pendant light w thin rope 2.PNG" loading="lazy" alt="">Layered shade ↗</a>
+<a href="../../refs/furniture items/hay palissade round table green 1.jpg" target="_blank"><img src="../../refs/furniture items/hay palissade round table green 1.jpg" loading="lazy" alt="">Bistro table ↗</a>
+<a href="../../refs/skejby-sofa/4-open-end-module-left/05-skejby-left-end-module-sofa-02.jpg" target="_blank"><img src="../../refs/skejby-sofa/4-open-end-module-left/05-skejby-left-end-module-sofa-02.jpg" loading="lazy" alt="">SKEJBY open end ↗</a>
+</div></section>
+<footer>Estimated dimensions from the model and listing photos. <a href="../../Start here.html">Unfurnished tour ↗</a></footer>
+<script>
+const copy=[
+['By the windows','The bistro table sits 7″ closer to the dining window. A compact coffee bar fits against the entry wall, below the vent.','The sofa moved 5″ into the room to make space for open curtains. Use the thumbnails to see the clearances and click the large image for full resolution.'],
+['A little room for the folds','The sofa stays against the bedroom wall. The 84.6″ open end runs along the balcony glazing, with a 9″ setback from the window line.','That leaves about 4½″ of bedroom wall at the hall end. The curtains are shown open on separate ceiling tracks.'],
+['A pendant over the table','The 70 cm table sits below a 19″ layered pendant on a slim cord. The lowest point is 30″ above the tabletop.',''],
+['Coffee by the entry','The oak cabinet is 30″ wide, 15″ deep and 36″ high. The coffee maker and cups show the scale of the counter.','There is about 14″ between the chair and counter with the chair tucked in. Slide it toward the living room to open the cupboard fully.'],
+['Ceiling tracks','The balcony track sits about 4¾″ from the window line. The gathered fabric reaches just over 7″ into the room, leaving about 2″ before the sofa.','']]
+const views=[...document.querySelectorAll('.views button')],hero=document.getElementById('hero'),zoom=document.getElementById('zoom')
+function show(i){
+ views.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ hero.src=zoom.href=views[i].querySelector('img').src
+ hero.alt=views[i].textContent
+ ;['heading','placement','fit'].forEach((key,n)=>document.getElementById(key).textContent=copy[i][n])
+}
+show(0)
+views.forEach((b,i)=>b.onclick=()=>show(i))
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+ const i=views.findIndex(b=>b.getAttribute('aria-pressed')==='true')
+ show((i+(e.key==='ArrowRight'?1:views.length-1))%views.length)
+ }
+})
+</script><script src="../../nav.js"></script></html>

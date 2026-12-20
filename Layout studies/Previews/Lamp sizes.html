@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>265 · Size study</title>
+<link rel="stylesheet" href="../../rooms.css">
+<main class="tour"><div class="bar"><h1>265 wall lamp</h1>
+<div class="group" aria-label="Lamp size"><button aria-pressed="false">Original · 205 cm</button><button aria-pressed="true">Small · 150 cm</button></div></div>
+<img style="height:auto;max-height:74vh;object-fit:contain;background:transparent" src="Sofa%20-%20265%20Small%20lamp.png" alt="265 Small over the sofa">
+<div class="row"><span>Arm length including counterweight</span><div class="group"><button aria-pressed="true">Sofa</button><button aria-pressed="false">From the kitchen</button></div></div></main>
+<script>
+const state=[1,0],img=document.querySelector('img')
+document.querySelectorAll('.group').forEach((g,k)=>g.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+ state[k]=i;[...g.children].forEach((e,j)=>e.setAttribute('aria-pressed',i===j))
+ const view=state[1]?'From the kitchen':'Sofa'
+ img.src=state[0]?view+' - 265 Small lamp.png':'../Selections/Living/'+view+' - Bull - 265.png'
+ img.alt=view+' · '+(state[0]?'265 Small':'265')
+}))
+</script></html>

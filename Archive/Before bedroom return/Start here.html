@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>August’s apartment • Room tour</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1560px;background:#f5f3ec;color:#223832;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:clamp(16px,3.5vw,60px)}
+h1,h2{font:normal clamp(33px,4vw,60px)/1.1 Georgia,serif;margin:8px 0 12px;letter-spacing:-.04em}
+h2{font-size:clamp(26px,2.4vw,38px)}
+small{font-size:11px;font-weight:650;letter-spacing:.16em;color:#905237;text-transform:uppercase}
+a,button{color:inherit;text-underline-offset:.25em}
+button{cursor:pointer;background:none;border:1px solid #babcb2;font:inherit}
+button:hover,a:hover{color:#9f5022}
+button:focus-visible,a:focus-visible{outline:3px solid #cd7245;outline-offset:2px}
+header,.line,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid #c2c8bd}
+header a{font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:22px;font-size:14px}
+main{display:grid;grid-template-columns:42fr 58fr;gap:3vw;align-items:start;margin:25px 0}
+p{margin:10px 0;max-width:70ch}
+#plan{position:relative;margin:10px 0}
+#plan img{width:100%;display:block}
+.pin{width:clamp(24px,2.25vw,35px);aspect-ratio:1;display:grid;place-items:center;padding:0;transform:translate(-50%,-50%);border:1px solid #fff8;position:absolute;background:#233932ed;color:white;box-shadow:0 2px 5px #1113;border-radius:50%;font:600 13px system-ui}
+.pin.current,.pin:hover{background:#b45528;color:#fff;outline:3px solid #fff7}
+#rooms{display:grid;grid-template-columns:1fr 1fr;gap:2px 9px}
+#rooms button{text-align:left;font-size:14px;border:0;padding:6px 0;border-bottom:1px solid #d1d1c8}
+#rooms span{display:inline-block;width:26px;color:#8e5a42;font-variant-numeric:tabular-nums}
+#rooms .current{color:#984821;font-weight:650}
+#scene{display:block;background:#e7e4dc;margin:10px 0;overflow:hidden}
+#scene img{display:block;object-fit:contain;width:100%;height:clamp(340px,39vw,670px)}
+#views{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+#views button,.round{font-size:14px;padding:7px 14px;border-radius:21px}
+#views .current{background:#263e36;color:white;border-color:#263e36}
+.round{padding:4px;width:36px;font-size:19px}
+footer{border-top:1px solid #c2c8bd;padding-top:12px;font-size:14px}
+#caption{color:#526158;font-size:15px}
+@media(max-width:800px){main{grid-template-columns:1fr;gap:25px}#scene img{height:auto;max-height:66vh}#plan{max-width:510px;margin:10px auto}#rooms button{font-size:13px}.pin{width:26px}main section:last-child{grid-row:1}nav{gap:14px}}
+#compare,#sources button{font-size:14px;padding:7px 14px;border-radius:21px}
+#compare[aria-pressed=true],#sources .current{background:#263e36;color:white}
+#sources{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+#refpic{display:block;background:#e7e4dc;width:100%;height:clamp(340px,39vw,670px);object-fit:contain;margin:10px 0}
+#sourceName{font-size:14px;color:#526158;overflow-wrap:anywhere}
+#reference>.line{min-height:36px}
+main:has(#reference:not([hidden])){grid-template-columns:1fr 1fr}
+@media(max-width:800px){main:has(#reference:not([hidden])){grid-template-columns:1fr}#refpic{height:auto;max-height:56vh}#reference:not([hidden])~section #photo{height:auto;max-height:45vh}}
+</style>
+<header><div><small>One bedroom &nbsp; / &nbsp; Unfurnished</small><h1>August’s apartment</h1></div>
+<nav><a href="August Apartment.blend">Blender model</a><a href="renders/August - Full plan.png">Overhead view</a><a href="Reference board.html">References</a></nav></header>
+<main>
+<section id="floor"><small>Explore the plan</small>
+<div id="plan"><img src="renders/August - Full plan.png" alt="Overhead render with the bedroom on the left and the living room on the right"></div>
+<div id="rooms"></div></section>
+<section id="reference" hidden>
+<div class="line"><small id="sourceType">Listing photo</small><a id="srcFull" target="_blank">Full size ↗</a></div>
+<a id="refLink" target="_blank"><img id="refpic" alt=""></a>
+<div id="sources"></div><p id="sourceName"></p>
+</section>
+<section>
+<div class="line"><small id="counter"></small><div><button id="compare" aria-pressed="false">Compare photos</button> <button id="prev" class="round" aria-label="Previous room">←</button> <button id="next" class="round" aria-label="Next room">→</button></div></div>
+<a id="scene" target="_blank" title="Open full-size render"><img id="photo" alt=""></a>
+<div class="line"><h2 id="heading" aria-live="polite"></h2><a id="full" target="_blank">Full size ↗</a></div>
+<div id="views"></div><p id="caption"></p>
+</section>
+</main>
+<footer><p>Dimensions and finishes are estimates. Daylight views use photographs from a comparable unit.</p><a href="00-floorplan__IMG-C7322280_18.webp">Original listing plan</a></footer>
+<script>
+const data=[
+ ['Bedroom',23,28,'The wider bedroom follows August’s plan. His photo shows the grooved wardrobe and projecting bulkhead. The window divisions and ceiling drops are estimated from both listings.',[['Window wall','Bedroom'],['Window detail','Window detail'],['Wardrobe','Wardrobe'],['Toward bathroom','Bedroom to bath']]],
+ ['Closet passage',19.5,57,'The lower ceiling, sliding doors and trim follow August’s hallway photo. The second bedroom wall in the comparable unit is absent from his plan.',[['Toward bathroom','Closet passage']]],
+ ['Main bathroom',15,77,'The white wall is based on your recollection. The light wood vanity follows the unit photo. The shower and fittings draw on comparable units.',[['Vanity and tub','White bathroom']]],
+ ['Powder room',29,54,'The sink and mirror sit on a diagonal wall opposite the laundry. The listing photo takes precedence over the simplified plan here. The angle and length are estimated.',[['From doorway','Powder doorway'],['Basin and toilet','Powder room']]],
+ ['Laundry',37,60,'Both comparable units show an open gap to the right of the stack and space above it. The washer lid lifts under the controls. The clearances and utility routes are estimates.',[['Washer and dryer','Laundry'],['Hoses and outlet','Connections'],['Lid open','Loading access'],['From doorway','Powder doorway']]],
+ ['Kitchen',53,50,'August’s photo shows a white backsplash, pale wood fronts and frosted uppers. The comparable kitchens have dark mosaic tile. The wide view follows photo 14. The ceiling drop continues over the entry passage. Dimensions are estimated.',[['Wide view','Kitchen bulkhead'],['From living area','Kitchen']]],
+ ['Living room',60,28,'The relocated bedroom partition sets the living room width. The balcony slider meets the short wall near the corner column.',[['Both spaces','Living and dining'],['Bedroom partition','Living room']]],
+ ['Dining nook',77,40,'Two window panes face the return of the wraparound balcony. The room is shown without curtains or a chandelier.',[['Window wall','Dining']]],
+ ['Entry',70,71,'The closet door and mechanical panel face the fridge. The angle beside the front door follows the plan.',[['Front hall','Front hall'],['Window and door','Entrance glazing'],['Toward living area','Entry to living']]]
+];
+const references={
+ "Bedroom": [
+  "refs/other units - same footprint/07-bedroom__IMG-C9417710_6.webp",
+  "refs/his unit/07-bedroom__IMG-C7322280_9.jpg",
+  "refs/other units - same footprint/03-living__IMG-C11963983_6.webp"
+ ],
+ "Wardrobe": [
+  "refs/his unit/07-bedroom__IMG-C7322280_9.jpg"
+ ],
+ "Window detail": [
+  "refs/other units - same footprint/07-bedroom__IMG-C9417710_6.webp",
+  "refs/other units - same footprint/03-living__IMG-C11963983_6.webp",
+  "refs/his unit/07-bedroom__IMG-C7322280_9.jpg"
+ ],
+ "Bedroom to bath": [
+  "refs/other units - same footprint/07-bedroom__IMG-C11963983_17.webp",
+  "refs/his unit/08-closet-hall__IMG-C7322280_13.webp"
+ ],
+ "Closet passage": [
+  "refs/his unit/08-closet-hall__IMG-C7322280_13.webp",
+  "refs/other units - same footprint/07-bedroom__IMG-C11963983_17.webp",
+  "refs/other units - same footprint/09-bathroom__IMG-C11963983_21.webp"
+ ],
+ "White bathroom": [
+  "refs/his unit/09-bathroom__IMG-C7322280_11.jpg",
+  "refs/other units - same footprint/09-bathroom__IMG-C11963983_20.webp",
+  "refs/other units - same footprint/09-bathroom__IMG-C11963983_21.webp",
+  "refs/other units - same footprint/09-bathroom__IMG-C9417710_7.webp"
+ ],
+ "Powder room": [
+  "refs/other units - same footprint/06-powder__IMG-C11963983_27.webp",
+  "refs/other units - same footprint/06-powder__IMG-C9417710_8.webp"
+ ],
+ "Laundry": [
+  "refs/other units - same footprint/06-powder__IMG-C9417710_8.webp",
+  "refs/other units - same footprint/06-powder__IMG-C11963983_27.webp"
+ ],
+ "Connections": [
+  "refs/other units - same footprint/06-powder__IMG-C11963983_27.webp",
+  "refs/other units - same footprint/06-powder__IMG-C9417710_8.webp"
+ ],
+ "Loading access": [
+  "refs/other units - same footprint/06-powder__IMG-C9417710_8.webp",
+  "refs/other units - same footprint/06-powder__IMG-C11963983_27.webp"
+ ],
+ "Powder doorway": [
+  "refs/other units - same footprint/06-powder__IMG-C11963983_27.webp",
+  "refs/other units - same footprint/06-powder__IMG-C9417710_8.webp"
+ ],
+ "Kitchen bulkhead": [
+  "refs/other units - same footprint/02-kitchen__IMG-C11963983_14.webp",
+  "refs/his unit/02-kitchen__IMG-C7322280_8.jpg",
+  "refs/other units - same footprint/02-kitchen__IMG-C11963983_12.webp"
+ ],
+ "Kitchen": [
+  "refs/his unit/02-kitchen__IMG-C7322280_8.jpg",
+  "refs/other units - same footprint/02-kitchen__IMG-C11963983_12.webp",
+  "refs/other units - same footprint/02-kitchen__IMG-C11963983_14.webp"
+ ],
+ "Living and dining": [
+  "refs/his unit/03-living__IMG-C7322280_7.jpg",
+  "refs/other units - same footprint/03-living__IMG-C11963983_10.webp",
+  "refs/his unit/03-living__IMG-C7322280_5.jpg"
+ ],
+ "Living room": [
+  "refs/his unit/03-living__IMG-C7322280_5.jpg",
+  "refs/other units - same footprint/03-living__IMG-C11963983_6.webp"
+ ],
+ "Dining": [
+  "refs/his unit/04-dining__IMG-C7322280_6.jpg",
+  "refs/his unit/03-living__IMG-C7322280_7.jpg",
+  "refs/other units - same footprint/01-entry__IMG-C11963983_26.webp"
+ ],
+ "Front hall": [
+  "refs/his unit/04-dining__IMG-C7322280_12.jpg",
+  "refs/other units - same footprint/02-kitchen__IMG-C11963983_12.webp",
+  "refs/other units - same footprint/02-kitchen__IMG-C11963983_14.webp"
+ ],
+ "Entrance glazing": [
+  "refs/other units - same footprint/01-entry__IMG-C9417710_12.webp",
+  "refs/his unit/04-dining__IMG-C7322280_12.jpg"
+ ],
+ "Entry to living": [
+  "refs/other units - same footprint/01-entry__IMG-C11963983_26.webp",
+  "refs/other units - same footprint/03-living__IMG-C11963983_10.webp",
+  "refs/his unit/04-dining__IMG-C7322280_12.jpg"
+ ]
+};
+const el=id=>document.getElementById(id);
+const buttons=[];
+function add(parent,label,action){const b=document.createElement('button');b.textContent=label;b.onclick=action;el(parent).appendChild(b);return b}
+let current=0;
+function showSources(file){
+ const files=references[file],host=el('sources');
+ host.replaceChildren();
+ function show(j){
+  const f=files[j],own=f.includes('/his unit/');
+  const title=own?'August’s unit':'Comparable unit';
+  el('sourceType').textContent=title;
+  el('sourceName').textContent=f.split('/').pop();
+  el('refpic').alt=title+' · '+file;
+  el('srcFull').href=el('refLink').href=el('refpic').src=f;
+  Array.from(host.children).forEach((b,i)=>{b.classList.toggle('current',i===j);b.setAttribute('aria-pressed',i===j)});
+ }
+ let unit=0,comp=0;
+ files.forEach((f,j)=>add('sources',f.includes('/his unit/')?'Unit '+(++unit):'Comparable '+(++comp),()=>show(j)));
+ show(0);
+}
+el('compare').onclick=()=>{
+ const opened=el('reference').hidden;
+ el('reference').hidden=!opened;
+ el('floor').hidden=opened;
+ el('compare').textContent=opened?'Show plan':'Compare photos';
+ el('compare').setAttribute('aria-pressed',opened);
+};
+data.forEach(([name,x,y],i)=>{
+ const b=add('plan',i+1,()=>select(i));b.className='pin';b.title=name;b.setAttribute('aria-label',name);b.style.left=x+'%';b.style.top=y+'%';
+ const k=add('rooms',name,()=>select(i)),s=document.createElement('span');s.textContent='0'+(i+1);k.prepend(s);buttons.push([b,k])
+});
+function select(i){
+ current=(i+data.length)%data.length;
+ const [name,x,y,note,views]=data[current];
+ buttons.forEach((pair,j)=>pair.forEach(b=>{b.classList.toggle('current',j===current);b.setAttribute('aria-pressed',j===current)}));
+ el('counter').textContent='Room 0'+(current+1)+' / 09';el('heading').textContent=name;el('caption').textContent=note;
+ el('views').replaceChildren();
+ function view(j){const [label,file]=views[j];showSources(file);el('photo').alt=name+' · '+label;el('scene').href=el('full').href=el('photo').src='renders/August - '+file+'.png';
+ Array.from(el('views').children).forEach((b,k)=>b.classList.toggle('current',j===k))}
+ if(views.length>1)views.forEach(([title],j)=>add('views',title,()=>view(j)));
+ view(0);
+}
+el('next').onclick=()=>select(current+1);el('prev').onclick=()=>select(current-1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')select(current+1);if(e.key==='ArrowLeft')select(current-1)});
+const first=data.findIndex(([name])=>name.toLowerCase().replaceAll(' ','-')===location.hash.slice(1));
+select(first<0?0:first);
+</script></html>

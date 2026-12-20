@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.blend1
+Layout studies/Previews/Walkthrough/preview frames/
+Layout studies/Previews/Walkthrough/check *.png
+Layout studies/Walkthrough/frames/

@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen and living room</title>
+<style>
+body{background:#f6f4ee;color:#203a31;max-width:1160px;margin:auto;padding:2vw 4vw 5vw;font:16px/1.4 system-ui}
+a{color:inherit;text-underline-offset:4px}header,footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;padding:14px 0;border-bottom:1px solid #bec5ba}h1{font:normal clamp(32px,4vw,54px) Georgia;letter-spacing:-.04em;margin:18px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+button{border:1px solid #bec5ba;padding:7px 15px;color:inherit;border-radius:30px;cursor:pointer;background:none;font:inherit}
+button[aria-pressed=true]{background:#203a31;color:white}
+img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#e7e5de;max-height:71vh}footer{border:0}
+</style>
+<header><span>August’s apartment &nbsp; / &nbsp; Layout L</span><a href="../Review heights.html">9′ ceiling study ↗</a><a href="../../../Styles/Compare styles.html">Compare four interiors ↗</a></header>
+<h1>Kitchen &amp; living room</h1>
+<nav aria-label="Room views"></nav>
+<a id="large" target="_blank"><img id="hero"></a>
+<footer><span id="note"></span><a href="../Layout L - 9ft.blend">Blender model ↗</a></footer>
+<script>
+const photos=['From the kitchen','From the balcony','Kitchen','Sofa','Bistro']
+const labels=['Living room','Reverse view','Kitchen','SKEJBY','Dining nook']
+const notes=['Looking toward the balcony from the kitchen.','Looking back at the kitchen and entry from the balcony door.','White cabinetry, a silver microwave and a compact induction hob.','Two corner seats and an open end along the window.','The bistro table and the coffee bar on the entry wall.']
+const buttons=photos.map((p,i)=>{let b=document.createElement('button');b.textContent=labels[i];b.onclick=()=>select(i);document.querySelector('nav').append(b);return b})
+let active=0
+function select(i){
+ active=(i+photos.length)%photos.length
+ document.getElementById('hero').src=document.getElementById('large').href=photos[active]+'.png'
+ document.getElementById('hero').alt=document.getElementById('note').textContent=notes[active]
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===active))
+}
+document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key))select(active+(e.key==='ArrowRight'?1:-1))})
+select(0)
+</script><script src="../../../../nav.js"></script></html>
