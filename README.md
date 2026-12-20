@@ -21,9 +21,9 @@ Open [localhost:8000](http://localhost:8000/). You can also open `index.html` di
 
 ## Where the model lives
 
-**If Rikki sent you `August furnished.blend`, open that first.** It’s a standalone daylight snapshot with the bull print, floor lamp and dining painting. Press Numpad 0 for the view from the kitchen. Save a copy before experimenting.
+**Open [August furnished.blend](https://github.com/rkimo/august-residence/raw/refs/heads/main/August%20furnished.blend) first.** You can download it directly or find it in the root of your clone. It’s a standalone daylight snapshot with the bull print, floor lamp and dining painting. Press Numpad 0 for the view from the kitchen. Save a copy before experimenting.
 
-The snapshot is shared separately. This repo contains the source scenes and scripts that assemble the tour. The website displays still images, so editing a Blender file won’t change the website until you render and rebuild.
+This repo also contains the source scenes and scripts that assemble the tour. The website displays still images, so editing a Blender file won’t change the website until you render and rebuild.
 
 | Start here | What you get |
 | --- | --- |
@@ -45,7 +45,7 @@ On your branch, open `living_rug.py`. Inside the `site` section, immediately **b
     if obj.hide_render:
      obj.hide_set(True)
    bpy.ops.file.pack_all()
-   bpy.ops.wm.save_as_mainfile(filepath=str(root/'August furnished.blend'))
+   bpy.ops.wm.save_as_mainfile(filepath=str(root/'August furnished - rebuilt.blend'))
    sys.exit(0)
 ```
 
