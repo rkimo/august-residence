@@ -107,7 +107,7 @@ def label(file):
  name=Path(file).stem.removesuffix(' - Tolomeo lamp')
  return names.get(name,name.replace(' - ',' · '))
 options=html.escape(json.dumps([(file,label(file)) for file in views]))
-s='<div class="bar homebar"><h1>August’s apartment</h1><div class="home-links"><a href="#rooms">Browse rooms ↓</a><a class="more" href="Notes.html">Rikki’s design notes ↗</a></div></div>'
+s='<div class="bar homebar"><div class="home-links"><a href="#rooms">Browse rooms ↓</a><a class="more" href="Notes.html">Rikki’s design notes ↗</a></div></div>'
 s+=f'''<section id="featured" aria-label="Apartment gallery" data-views="{options}">
 <a class="photo" href="{base}Entry.png"><img src="{base}Entry.png" alt="Looking in" fetchpriority="high"></a>
 <div class="controls"><span class="scene-name">Looking in</span><div class="transport"><button class="prev" aria-label="Previous photo">←</button><span class="count"></span><button class="next" aria-label="Next photo">→</button><button class="auto">Pause</button></div><button aria-controls="picker" aria-expanded="false" class="pick-edit" hidden>Choose photos</button></div>
