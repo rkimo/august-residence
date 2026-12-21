@@ -3,16 +3,33 @@ import bpy
 from math import sin,cos,pi
 
 def sheers(sc):
-    # Same voile as the living room, gathered tight to the window edges so they're almost fully open.
+    # Full-height S folds. Keep the right return behind the burl cabinet.
     m=bpy.data.materials['Voile'].copy();m.name='Dining | white voile'
     b=m.node_tree.nodes['Principled BSDF']
     b.inputs['Emission Color'].default_value=(1,1,1,1)
-    b.inputs['Emission Strength'].default_value=.7  # backlit sheers read grey in the nook; lift them to white
-    for suffix,anchor in [('002',45.55),('003',146.45)]:
-        o=sc.objects['Open linen curtain.'+suffix]
-        o.data.materials[0]=m
-        for v in o.data.vertices:
-            v.co.y=(v.co.y+anchor*.0254)*.8-anchor*.0254
+    b.inputs['Emission Strength'].default_value=.42
+    for side,anchor in enumerate((45.55,146.45)):
+        obj=sc.objects['Open linen curtain.%03d'%(side+2)]
+        obj.data.materials[0]=m
+        cols,rows=112,34
+        assert len(obj.data.vertices)==(cols+1)*(rows+1)
+        for v in obj.data.vertices:
+            row,col=divmod(v.index,cols+1)
+            f,u=row/rows,col/cols
+            # The track holds the folds at the top. Let them relax toward the hem.
+            phase=2*pi*(3.15*u+.054*sin(8*u+side+2*f)+.035*sin(5*f+6*u))
+            across=u*(12.5+1.5*side+(2.4+side)*f)+.27*f*sin(phase+.5)
+            depth=(1.63+.32*f)*sin(phase)+.24*f*sin(5*f+11*u)
+            x=322.85+depth
+            y=anchor+(1-2*side)*across
+            v.co=(x*.0254,-y*.0254,(107.26*(1-f))*.0254)
+        obj.data.update()
+    # Bring the original balcony hems down to the same finished floor.
+    for name in ('Open linen curtain','Open linen curtain.001'):
+        obj=sc.objects[name]
+        for v in obj.data.vertices:
+            v.co.z=max(0,(v.co.z-.87*.0254)*106.75/(106.75-.87))
+        obj.data.update()
 
 def wall(sc,P,flat,slab):
     art=[o for o in sc.objects if any(c.name=='03 | Coffee bar' for c in o.users_collection)

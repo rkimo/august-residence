@@ -359,7 +359,8 @@ if 'night-preview' in sys.argv:
 if 'site' in sys.argv:
  # One pass for every picture on the site, all from this scene, so nothing disagrees.
  import time
- spec={v[0]:v[1:] for v in views+[('Objects',(258,26,55),(304,22,45),36,-2.22,0),('Books',(254,28,78),(306,22,76),37,-2.22,0),
+ spec={v[0]:v[1:] for v in views+[('Entry',(261,226,62),(261,32,62),21,-2.36,-.095),
+  ('Objects',(258,26,55),(304,22,45),36,-2.22,0),('Books',(254,28,78),(306,22,76),37,-2.22,0),
   ('Curtains',(239,69,60),(273,7,59),31,-2.42,.04),('Track',(224,78,76),(193,141,103),31,-2.51,0),
   ('Arm table',(240,102,36),(196,76,15),35,-2.15,0),('Materials',(253,95,41),(225,46,6),39,-1.96,0),
   ('Dining',(204,75,50),(308,77,50),19,-2.27,-.05),('Barware',(309,86,58),(305,146,58),29,-2.27,.12)]}
@@ -376,6 +377,11 @@ if 'site' in sys.argv:
    for o in ps:o.hide_render=k!=light
   choose(bar)
  def shot(name,path):
+  if 'test' not in sys.argv:
+   # Keep the fine washi ribs legible in wide views.
+   sharp=name in ('Dining','Nook','Bistro','From the kitchen','Barware')
+   sc.render.resolution_x,sc.render.resolution_y=(1440,1152) if sharp else (1100,880)
+   sc.render.filter_size=1.05 if sharp else 1.5
   if name in spec:
    p,q,lens,ex,shift=spec[name];c=sc.camera=main
    c.location=P(*p);c.rotation_euler=(P(*q)-c.location).to_track_quat('-Z','Y').to_euler()
@@ -399,7 +405,7 @@ if 'site' in sys.argv:
   sys.path.insert(0,str(root));from walkthrough import warm;warm(sc)
  else:
   from living_finish import finish as approved;approved(sc,night_mode)  # Rug study selections
- jobs=[]
+ jobs=[('Entry',sel/'Entry.png',{})]
  for n in ('From the kitchen','Sofa'):
   for art in ('Bull','Greyhounds'):
    for light in ('Tolomeo','265 Small'):

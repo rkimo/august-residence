@@ -279,8 +279,8 @@ def finish(s,night=False):
   L.new(blend.outputs[0],N['Material Output'].inputs[0])
   return m
  washi=paper_mat('Thin ivory washi',.42,(.94,.944,.939))
- rib=paper_mat('Wrapped bamboo',.18,(.88,.834,.747))
- join=paper_mat('Overlap',.275,(.955,.93,.884))
+ rib=paper_mat('Wrapped bamboo',.12,(.65,.59,.50))
+ join=paper_mat('Overlap',.20,(.82,.78,.72))
  wire=bpy.data.materials['Black wire']
  def tube(pts,r,mat,loop=False):
   cr=bpy.data.curves.new('Lantern frame','CURVE');cr.dimensions='3D';cr.bevel_depth=r*inch;cr.bevel_resolution=2
@@ -289,7 +289,7 @@ def finish(s,night=False):
   sp.use_cyclic_u=loop;cr.materials.append(mat)
   ob=bpy.data.objects.new('Lantern | '+mat.name,cr);s.collection.objects.link(ob)
  def loc(x,y,z):return Vector((301+x,-88+y,z))*inch
- N=192;nr=26;steps=nr*6
+ N=192;nr=22;steps=nr*6
  def surface(a,t,offset=0):
   # asymmetric shoulder, gentle rumpling at the paper overlaps
   # Smooth shoulder with a shallow rounded underside
@@ -300,7 +300,7 @@ def finish(s,night=False):
   else:
    z=bez(63.65,66.05,68.8,69.85,(t-.4)/.6)
    rad=bez(10.24,10.24,8.22,5.46,(t-.4)/.6)
-  rad+=.036*cos(2*pi*nr*t)+.02*sin(7*a+2*t)+.012*sin(16*a-11*t)
+  rad+=.055*cos(2*pi*nr*t)+.02*sin(7*a+2*t)+.012*sin(16*a-11*t)
   rad+=.034*cos(8*a)**36*sin(165*t+a)
   return loc((rad+offset)*cos(a),(rad+offset)*48/52*sin(a),z+.018*sin(6*a+13*t))
  verts=[surface(i*2*pi/N,j/steps) for j in range(steps+1) for i in range(N)]
@@ -309,10 +309,10 @@ def finish(s,night=False):
  for f in mesh.polygons:f.use_smooth=True
  mesh.materials.append(washi);ob=bpy.data.objects.new('Lantern | washi',mesh);s.collection.objects.link(ob)
  for j in range(nr+1):
-  tube([surface(i*2*pi/N,j/nr,.004) for i in range(N)],.053 if j in (0,nr) else .027,rib,True)
+  tube([surface(i*2*pi/N,j/nr,.012) for i in range(N)],.065 if j in (0,nr) else .046,rib,True)
  for k in range(8):
   a=k*pi/4
-  tube([surface(a+.0018*sin(j*.68),j/steps,.01) for j in range(steps+1)],.042,join)
+  tube([surface(a+.0018*sin(j*.68),j/steps,.018) for j in range(steps+1)],.054,join)
   if k%2==0:
    tube([surface(a,1),loc(0,0,69.82),surface(a+pi/2,1)],.026,wire)
    tube([surface(a,1),surface(a,0)],.022,wire)
