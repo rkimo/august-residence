@@ -385,6 +385,7 @@ if 'site' in sys.argv:
   for o in bpy.data.objects:
    if o.name.endswith('| glass'):o.visible_camera=name!='From the kitchen'
   if night_mode:sc.view_settings.exposure+=1.67;path=sel/'Night'/path.relative_to(sel)
+  if 'warm' in sys.argv:path=sel.parent/'Previews'/'Warm'/path.name  # test only, never overwrites the site
   path.parent.mkdir(exist_ok=True,parents=True);sc.render.filepath=str(path)
   t=time.time();bpy.ops.render.render(write_still=True);print('SITE',path.name,round(time.time()-t),'s',flush=True)
  night_mode='night' in sys.argv
@@ -394,6 +395,10 @@ if 'site' in sys.argv:
  if 'walk' in sys.argv:
   sys.path.insert(0,str(root));from walkthrough import walk
   state(bar=True);walk(sc,P);sys.exit(0)
+ if 'warm' in sys.argv:
+  sys.path.insert(0,str(root));from walkthrough import warm;warm(sc)
+ else:
+  from living_finish import finish as approved;approved(sc,night_mode)  # Rug study selections
  jobs=[]
  for n in ('From the kitchen','Sofa'):
   for art in ('Bull','Greyhounds'):

@@ -13,11 +13,33 @@ EYE=62
 POS=[(0,(262,254,EYE)),(1.6,(263,236,EYE)),(4.8,(263,230,EYE)),     # step in, stop by the desk
  (9.6,(259,160,EYE)),(10.6,(255,150,EYE)),(12.4,(252,144,EYE)),      # walk in, slow for the kitchen
  (15.8,(240,104,EYE)),(18.6,(214,68,EYE)),(19.6,(208,62,EYE)),       # through the living room to the sofa
- (22.4,(207,62,EYE)),(25.4,(187,60,40)),(30,(187,60,40))]            # turn around, sit
+ (22.4,(207,62,EYE)),(25.4,(189,32,40)),(30,(189,32,40))]            # turn around, sit
 LOOK=[(0,(262,150,58)),(1.2,(262,150,58)),(2.8,(313,224,34)),(4.2,(313,224,34)),  # desk on the right
  (5.8,(232,40,52)),(8.6,(232,40,52)),(10.2,(172,168,40)),(12.0,(172,168,40)),       # living room, then kitchen on the left
  (14.0,(270,60,52)),(15.4,(310,86,40)),(16.6,(305,60,44)),(18.4,(168,46,36)),       # past the dining nook, to the sofa
- (19.8,(168,46,36)),(21.0,(200,-20,50)),(22.4,(300,60,46)),(30,(300,60,46))]        # turn by the window, view from the couch
+ (19.8,(168,46,36)),(21.0,(200,-20,50)),(22.6,(255,150,42)),(30,(255,150,42))]        # turn by the window, view from the couch
+
+def warm(sc):
+    """Late-afternoon sun instead of the flat blue-white winter daylight."""
+    sun_col=(1,.93,.84)  # near-neutral fill; the warmth comes from the sun itself
+    for o in sc.objects:
+        if o.type=='LIGHT' and any(k in o.name for k in ('daylight','window','windows')):
+            o.data.color=sun_col;o.data.energy*=1.1
+    bg=sc.world.node_tree.nodes['Background'];bg.inputs['Color'].default_value=(.95,.93,.9,1)
+    # tint the city view outside toward golden hour
+    for m in bpy.data.materials:
+        if m.name.startswith('Day view'):
+            nt=m.node_tree;t=nt.nodes['Image Texture'];em=nt.nodes['Emission']
+            mix=nt.nodes.new('ShaderNodeMix');mix.data_type='RGBA';mix.blend_type='MULTIPLY';mix.inputs['Factor'].default_value=.25
+            mix.inputs['B'].default_value=(1,.8,.58,1)
+            nt.links.new(t.outputs['Color'],mix.inputs['A'])
+            for l in list(nt.links):
+                if l.from_node==t and l.from_socket.name=='Color' and l.to_node!=mix:
+                    to=l.to_socket;nt.links.remove(l);nt.links.new(mix.outputs['Result'],to)
+    # low sun through the east windows, throwing patches on the floor
+    s=bpy.data.lights.new('Warm sun','SUN');s.energy=5;s.color=(1,.84,.66);s.angle=.03
+    so=bpy.data.objects.new('Warm sun',s);sc.collection.objects.link(so)
+    so.rotation_euler=(1.15,0,1.25)
 
 def walk(sc,P):
     final='final' in sys.argv
@@ -54,6 +76,9 @@ def walk(sc,P):
     for o in bpy.data.objects:
         if o.name.endswith('| glass'):o.visible_camera=o.name.startswith('Cooktop')  # art glass goes opaque grey in Eevee
 
+    night_mode='night' in sys.argv
+    if night_mode:sc.view_settings.exposure+=2.3  # Eevee reads darker than the Cycles night stills
+    else:warm(sc)
     sc.render.engine='BLENDER_EEVEE'
     e=sc.eevee
     e.use_raytracing=True;e.ray_tracing_method='SCREEN';e.use_fast_gi=True
@@ -65,18 +90,18 @@ def walk(sc,P):
     from pathlib import Path
     here=Path(__file__).resolve().parent/'Layout studies'
     out=here/'Walkthrough' if final else here/'Previews'/'Walkthrough'
-    frames=out/('frames' if final else 'preview frames');frames.mkdir(parents=True,exist_ok=True)
+    frames=out/(('frames' if final else 'preview frames')+(' night' if night_mode else ''));frames.mkdir(parents=True,exist_ok=True)
     pick=[a.split('=',1)[1] for a in sys.argv if a.startswith('frames=')]
     if pick:
         for f in map(int,pick[0].split(',')):
-            sc.frame_set(f);sc.render.filepath=str(out/f'check {f:04d}.png');bpy.ops.render.render(write_still=True)
+            sc.frame_set(f);sc.render.filepath=str(out/f'check {f:04d}{" night" if night_mode else ""}.png');bpy.ops.render.render(write_still=True)
         return
     step=1 if final else 2
     sc.frame_step=step
     sc.render.filepath=str(frames/'f')
     sc.render.use_overwrite=False  # resumable
     bpy.ops.render.render(animation=True)
-    name='Walkthrough.mp4' if final else 'Walkthrough preview.mp4'
+    name=('Walkthrough' if final else 'Walkthrough preview')+(' - night' if night_mode else '')+'.mp4'
     subprocess.run(['ffmpeg','-y','-framerate',str(FPS//step),'-pattern_type','glob','-i',str(frames/'f*.png'),
         '-c:v','libx264','-pix_fmt','yuv420p','-crf','18' if final else '23','-movflags','+faststart',str(out/name)],check=True)
     print('WALK',out/name,flush=True)
